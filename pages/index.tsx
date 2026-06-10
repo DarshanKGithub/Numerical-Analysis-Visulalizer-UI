@@ -41,7 +41,8 @@ export default function Home() {
     setCurrentStep(1);
 
     try {
-      const response = await axios.post('http://localhost:8000/api/solve', params);
+      const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
+      const response = await axios.post(`${apiUrl}/api/solve`, params);
       setResult(response.data);
       setCurrentStep(1);
       setIsPlaying(true);
